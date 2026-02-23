@@ -1,0 +1,166 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-user-authentication-system-allowing-users-to-sign-up-and-log-in-using-internet-identity",
+      "featureTitle": "Implement user authentication system allowing users to sign up and log in using Internet Identity",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AuthGuard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-user-profile-system-where-each-user-has-a-display-name-profile-picture-and-status-message",
+      "featureTitle": "Create user profile system where each user has a display name, profile picture, and status message",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileEditModal.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-one-to-one-chat-messaging-system-allowing-users-to-send-and-receive-text-messages-in-real-time",
+      "featureTitle": "Build one-to-one chat messaging system allowing users to send and receive text messages in real-time",
+      "files": [
+        "frontend/src/components/ChatList.tsx",
+        "frontend/src/components/ConversationView.tsx",
+        "frontend/src/components/MessageBubble.tsx",
+        "frontend/src/hooks/useMessages.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-media-sharing-functionality-allowing-users-to-send-images-videos-and-audio-messages-in-chats",
+      "featureTitle": "Implement media sharing functionality allowing users to send images, videos, and audio messages in chats",
+      "files": [
+        "frontend/src/components/AudioRecorder.tsx",
+        "frontend/src/components/ConversationView.tsx",
+        "frontend/src/components/MediaMessage.tsx",
+        "frontend/src/components/MediaUploadButton.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-stories-feature-where-users-can-post-temporary-content-images-or-videos-visible-to-their-contacts-for-24-hours",
+      "featureTitle": "Create stories feature where users can post temporary content (images or videos) visible to their contacts for 24 hours",
+      "files": [
+        "frontend/src/components/StoriesView.tsx",
+        "frontend/src/components/StoryCreateModal.tsx",
+        "frontend/src/components/StoryViewer.tsx",
+        "frontend/src/hooks/useStories.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-contact-list-system-where-users-can-discover-add-and-manage-their-contacts",
+      "featureTitle": "Build contact list system where users can discover, add, and manage their contacts",
+      "files": [
+        "frontend/src/components/AddContactModal.tsx",
+        "frontend/src/components/ContactsView.tsx",
+        "frontend/src/hooks/useContacts.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-modern-messaging-interface-with-a-chat-list-view-conversation-view-and-navigation-between-main-features-chats-stories-contacts",
+      "featureTitle": "Design a modern messaging interface with a chat list view, conversation view, and navigation between main features (chats, stories, contacts)",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/ChatsPage.tsx",
+        "frontend/src/pages/ContactsPage.tsx",
+        "frontend/src/pages/StoriesPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

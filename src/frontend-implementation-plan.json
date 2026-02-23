@@ -1,0 +1,245 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Zeechat messaging app frontend implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity authentication UI with login/logout functionality",
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "User sessions persist across page refreshes",
+        "Each user has a unique identifier stored in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login button component that handles authentication flow using the authorization component. Use the authorization component to support Internet Identity login and logout with proper state management. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AuthGuard.tsx",
+          "operation": "create",
+          "description": "Create an authentication guard component that ensures users are logged in before accessing protected routes. Use the authorization component to check authentication status. Shows loading state during auth check. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap main application content with AuthGuard to protect all routes and ensure authentication is required before showing any app data"
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create user profile management UI with display name, profile picture, and status",
+      "acceptanceCriteria": [
+        "Users can set and update their display name",
+        "Users can upload and change their profile picture",
+        "Users can set a custom status message",
+        "Profile information is stored persistently in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for fetching and updating user profiles using getCallerUserProfile, saveCallerUserProfile, and getUserProfile backend methods. Use the authorization component to handle profile operations. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal for first-time profile setup that appears when user has no profile. Use the authorization component to check profile existence and handle initial profile creation. Includes form fields for display name, status message, and profile picture upload using blob-storage component for image handling. Reference the generated default avatar image at frontend/public/assets/generated/default-avatar.dim_200x200.png as fallback. Verify the blob-storage and authorization component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileEditModal.tsx",
+          "operation": "create",
+          "description": "Create modal for editing existing user profile. Use blob-storage component for profile picture uploads and updates. Includes form fields for display name, status message, and profile picture with preview. Verify the blob-storage component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add ProfileSetupModal that conditionally displays when authenticated user has no profile, preventing modal flash using proper loading state checks as described in authorization component usage"
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build one-to-one chat messaging UI with real-time message display using polling",
+      "acceptanceCriteria": [
+        "Users can select a contact and open a chat conversation",
+        "Messages are sent and stored in the backend with timestamp",
+        "Chat history loads when opening a conversation",
+        "Messages display sender information and timestamp",
+        "New messages appear automatically without page refresh"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useMessages.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for fetching messages with polling (refetchInterval) and sending messages using getMessages and sendMessage backend methods. Implements polling-based updates as per constraint to avoid WebSockets"
+        },
+        {
+          "path": "frontend/src/components/ConversationView.tsx",
+          "operation": "create",
+          "description": "Create conversation view component that displays message history for selected contact. Shows messages with sender info, timestamp, and scrolls to latest message. Includes message input area with send button"
+        },
+        {
+          "path": "frontend/src/components/MessageBubble.tsx",
+          "operation": "create",
+          "description": "Create message bubble component that renders individual messages with proper styling for sent vs received messages, timestamp formatting, and sender display name"
+        },
+        {
+          "path": "frontend/src/components/ChatList.tsx",
+          "operation": "create",
+          "description": "Create chat list sidebar component showing all active conversations with contact names, last message preview, and timestamp. Clicking a chat opens ConversationView"
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement media sharing UI for images, videos, and audio in conversations",
+      "acceptanceCriteria": [
+        "Users can upload and send image files in conversations",
+        "Users can upload and send video files in conversations",
+        "Users can record and send audio messages",
+        "Media files are stored in the backend and retrievable",
+        "Media messages display thumbnails or playback controls in chat"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MediaUploadButton.tsx",
+          "operation": "create",
+          "description": "Create media upload button component with file picker for images and videos. Use blob-storage component to handle media file uploads with progress tracking. Sends media via sendMessage backend method with media parameter. Verify the blob-storage component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AudioRecorder.tsx",
+          "operation": "create",
+          "description": "Create audio recorder component with record/stop controls using Web Audio API. Use blob-storage component to handle audio blob uploads. Sends recorded audio via sendMessage backend method. Verify the blob-storage component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/MediaMessage.tsx",
+          "operation": "create",
+          "description": "Create media message component that renders images, videos, and audio with appropriate controls. Use blob-storage component's getDirectURL() method for streaming media playback and caching. Shows thumbnails for images/videos and playback controls for audio. Verify the blob-storage component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ConversationView.tsx",
+          "operation": "modify",
+          "description": "Add MediaUploadButton and AudioRecorder to message input area. Update MessageBubble integration to render MediaMessage for messages with media content"
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create stories UI where users can post and view temporary 24-hour content",
+      "acceptanceCriteria": [
+        "Users can create and post stories with images or videos",
+        "Stories automatically expire and are removed after 24 hours",
+        "Users can view stories from their contacts in a dedicated section",
+        "Story viewer shows who posted the story and time remaining",
+        "Users can see who has viewed their stories"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useStories.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for fetching stories with polling and posting new stories using getAllStories, getStories, and postStory backend methods. Implements client-side filtering to exclude stories older than 24 hours"
+        },
+        {
+          "path": "frontend/src/components/StoriesView.tsx",
+          "operation": "create",
+          "description": "Create stories view component showing stories from contacts in a grid or carousel layout. Displays story thumbnails with poster's profile picture and name. Clicking opens StoryViewer"
+        },
+        {
+          "path": "frontend/src/components/StoryViewer.tsx",
+          "operation": "create",
+          "description": "Create full-screen story viewer component that displays story content with poster information and time remaining until expiration. Use blob-storage component's getDirectURL() for media display. Includes navigation between stories. Verify the blob-storage component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/StoryCreateModal.tsx",
+          "operation": "create",
+          "description": "Create modal for creating new stories with image/video upload. Use blob-storage component to handle media uploads with progress tracking. Posts story via postStory backend method. Reference the generated stories icon at frontend/public/assets/generated/stories-icon.dim_64x64.png in UI. Verify the blob-storage component usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build contact list UI with search, add, and remove functionality",
+      "acceptanceCriteria": [
+        "Users can search for other users by display name or identifier",
+        "Users can add contacts to their contact list",
+        "Contact list displays all added contacts with their profile information",
+        "Users can remove contacts from their list",
+        "Contact list is persistently stored"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useContacts.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for fetching contacts, adding contacts, and removing contacts using getContacts, addContact, and removeContact backend methods. Includes hook for searching all users via getAllUserProfiles"
+        },
+        {
+          "path": "frontend/src/components/ContactsView.tsx",
+          "operation": "create",
+          "description": "Create contacts view component displaying user's contact list with profile pictures, display names, and status messages. Includes remove contact button for each contact. Reference the generated contacts icon at frontend/public/assets/generated/contacts-icon.dim_64x64.png in navigation"
+        },
+        {
+          "path": "frontend/src/components/AddContactModal.tsx",
+          "operation": "create",
+          "description": "Create modal for searching and adding new contacts. Includes search input that queries getAllUserProfiles and filters results by display name. Shows search results with add button for each user not already in contacts"
+        },
+        {
+          "path": "frontend/src/components/ContactsView.tsx",
+          "operation": "modify",
+          "description": "Add button to open AddContactModal for adding new contacts to the list"
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Design modern messaging interface with chat list, conversation view, and feature navigation",
+      "acceptanceCriteria": [
+        "Interface includes a sidebar showing all active conversations",
+        "Main area displays selected conversation with message history",
+        "Navigation allows switching between chats, stories, and contacts sections",
+        "UI is responsive and works on different screen sizes",
+        "Visual design follows a cohesive, modern messaging app aesthetic with a distinct color scheme and style that is not blue and purple"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create main application layout component with sidebar navigation and main content area. Includes navigation tabs for switching between chats, stories, and contacts. Uses responsive design with mobile-friendly collapsed sidebar. Reference generated navigation icons: frontend/public/assets/generated/chat-icon.dim_64x64.png, frontend/public/assets/generated/stories-icon.dim_64x64.png, frontend/public/assets/generated/contacts-icon.dim_64x64.png"
+        },
+        {
+          "path": "frontend/src/pages/ChatsPage.tsx",
+          "operation": "create",
+          "description": "Create chats page that renders ChatList sidebar and ConversationView main area. Manages selected conversation state. Shows empty state when no conversation selected"
+        },
+        {
+          "path": "frontend/src/pages/StoriesPage.tsx",
+          "operation": "create",
+          "description": "Create stories page that renders StoriesView with create story button opening StoryCreateModal. Shows empty state when no stories available"
+        },
+        {
+          "path": "frontend/src/pages/ContactsPage.tsx",
+          "operation": "create",
+          "description": "Create contacts page that renders ContactsView with add contact functionality. Shows empty state when no contacts added"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap authenticated content with AppLayout and add routing for ChatsPage, StoriesPage, and ContactsPage. Set ChatsPage as default route. Reference the generated Zeechat logo at frontend/public/assets/generated/zeechat-logo.dim_256x256.png in the app header"
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add custom CSS variables and styles for Zeechat theme using a distinct color scheme (not blue and purple) such as teal/green accents with warm neutrals. Include chat bubble styles, message layout, and responsive breakpoints for modern messaging aesthetic"
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with Zeechat brand colors using a non-blue/purple palette (e.g., teal, green, warm grays). Add custom spacing and typography for messaging interface components"
+        }
+      ]
+    }
+  ]
+}

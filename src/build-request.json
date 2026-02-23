@@ -1,0 +1,160 @@
+{
+  "kind": "build_request",
+  "title": "Build Zeechat messaging app with core features",
+  "projectName": "Zeechat",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement user authentication system allowing users to sign up and log in using Internet Identity",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "User sessions persist across page refreshes",
+        "Each user has a unique identifier stored in the backend"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create user profile system where each user has a display name, profile picture, and status message",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can set and update their display name",
+        "Users can upload and change their profile picture",
+        "Users can set a custom status message",
+        "Profile information is stored persistently in the backend"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build one-to-one chat messaging system allowing users to send and receive text messages in real-time",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "messaging app like WhatsApp",
+          "support story's , media support etc"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can select a contact and open a chat conversation",
+        "Messages are sent and stored in the backend with timestamp",
+        "Chat history loads when opening a conversation",
+        "Messages display sender information and timestamp",
+        "New messages appear automatically without page refresh"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement media sharing functionality allowing users to send images, videos, and audio messages in chats",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "media support etc exactly like WhatsApp"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can upload and send image files in conversations",
+        "Users can upload and send video files in conversations",
+        "Users can record and send audio messages",
+        "Media files are stored in the backend and retrievable",
+        "Media messages display thumbnails or playback controls in chat"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create stories feature where users can post temporary content (images or videos) visible to their contacts for 24 hours",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "it will support story's"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create and post stories with images or videos",
+        "Stories automatically expire and are removed after 24 hours",
+        "Users can view stories from their contacts in a dedicated section",
+        "Story viewer shows who posted the story and time remaining",
+        "Users can see who has viewed their stories"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build contact list system where users can discover, add, and manage their contacts",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can search for other users by display name or identifier",
+        "Users can add contacts to their contact list",
+        "Contact list displays all added contacts with their profile information",
+        "Users can remove contacts from their list",
+        "Contact list is persistently stored"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Design a modern messaging interface with a chat list view, conversation view, and navigation between main features (chats, stories, contacts)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Interface includes a sidebar showing all active conversations",
+        "Main area displays selected conversation with message history",
+        "Navigation allows switching between chats, stories, and contacts sections",
+        "UI is responsive and works on different screen sizes",
+        "Visual design follows a cohesive, modern messaging app aesthetic with a distinct color scheme and style that is not blue and purple"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for authentication only - no third-party auth providers",
+    "All data must be stored in Motoko backend using single-actor architecture",
+    "Media files should be handled as static assets, not routed through backend unnecessarily",
+    "Do not implement WebSockets or real-time push - use polling with React Query instead"
+  ],
+  "nonGoals": [
+    "Group chat functionality",
+    "Voice or video calling",
+    "End-to-end encryption",
+    "Message delivery status indicators (read receipts, delivery confirmations)",
+    "Push notifications",
+    "Multi-device synchronization",
+    "Message editing or deletion after sending",
+    "Backup and restore functionality"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Zeechat app logo icon with modern messaging theme (zeechat-logo.dim_256x256.png)",
+      "Default profile picture placeholder avatar (default-avatar.dim_200x200.png)",
+      "Stories icon for navigation (stories-icon.dim_64x64.png)",
+      "Chat icon for navigation (chat-icon.dim_64x64.png)",
+      "Contacts icon for navigation (contacts-icon.dim_64x64.png)"
+    ],
+    "edits": []
+  }
+}

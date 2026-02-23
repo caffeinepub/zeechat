@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A messaging app called Zeechat with WhatsApp-like features including messaging, stories, and media support",
+  "architectural_notes": [
+    "Real-time messaging requires WebSocket or similar persistent connection",
+    "Media files need cloud storage solution (S3, Cloudinary, etc.)",
+    "Stories need automatic expiration after 24 hours",
+    "Consider using Firebase or similar backend for real-time features"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Zeechat app logo icon with modern messaging theme (zeechat-logo.dim_256x256.png)\n- Default profile picture placeholder avatar (default-avatar.dim_200x200.png)\n- Stories icon for navigation (stories-icon.dim_64x64.png)\n- Chat icon for navigation (chat-icon.dim_64x64.png)\n- Contacts icon for navigation (contacts-icon.dim_64x64.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-user-authentication-system-allowing-users-to-sign-up-and-log-in-using-internet-identity",
+      "title": "Implement user authentication system allowing users to sign up and log in using Internet Identity",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-user-profile-system-where-each-user-has-a-display-name-profile-picture-and-status-message",
+      "title": "Create user profile system where each user has a display name, profile picture, and status message",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-one-to-one-chat-messaging-system-allowing-users-to-send-and-receive-text-messages-in-real-time",
+      "title": "Build one-to-one chat messaging system allowing users to send and receive text messages in real-time",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-media-sharing-functionality-allowing-users-to-send-images-videos-and-audio-messages-in-chats",
+      "title": "Implement media sharing functionality allowing users to send images, videos, and audio messages in chats",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-stories-feature-where-users-can-post-temporary-content-images-or-videos-visible-to-their-contacts-for-24-hours",
+      "title": "Create stories feature where users can post temporary content (images or videos) visible to their contacts for 24 hours",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-contact-list-system-where-users-can-discover-add-and-manage-their-contacts",
+      "title": "Build contact list system where users can discover, add, and manage their contacts",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-modern-messaging-interface-with-a-chat-list-view-conversation-view-and-navigation-between-main-features-chats-stories-contacts",
+      "title": "Design a modern messaging interface with a chat list view, conversation view, and navigation between main features (chats, stories, contacts)",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Core messaging functionality (send/receive text messages)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Stories feature (temporary posts visible for 24 hours)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Media support (images, videos, audio messages)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "User authentication and profiles",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Contact list and user discovery",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Zeechat",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Teal/Green primary palette with warm neutrals */
+        --background: 0.98 0.01 160;
+        --foreground: 0.25 0.02 160;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 160;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 160;
+        
+        /* Teal primary color */
+        --primary: 0.55 0.15 180;
+        --primary-foreground: 0.98 0.01 180;
+        
+        /* Warm secondary */
+        --secondary: 0.95 0.02 80;
+        --secondary-foreground: 0.35 0.03 80;
+        
+        /* Muted warm gray */
+        --muted: 0.94 0.01 80;
+        --muted-foreground: 0.55 0.02 80;
+        
+        /* Accent teal */
+        --accent: 0.92 0.03 180;
+        --accent-foreground: 0.35 0.05 180;
+        
+        /* Warm destructive */
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.01 25;
+        
+        /* Borders and inputs */
+        --border: 0.88 0.01 160;
+        --input: 0.88 0.01 160;
+        --ring: 0.55 0.15 180;
+        
+        /* Chart colors - teal/green palette */
+        --chart-1: 0.60 0.18 170;
+        --chart-2: 0.65 0.16 150;
+        --chart-3: 0.55 0.14 190;
+        --chart-4: 0.70 0.12 140;
+        --chart-5: 0.50 0.20 200;
+    }
+
+    .dark {
+        --background: 0.18 0.02 160;
+        --foreground: 0.95 0.01 160;
+        --card: 0.22 0.02 160;
+        --card-foreground: 0.95 0.01 160;
+        --popover: 0.20 0.02 160;
+        --popover-foreground: 0.95 0.01 160;
+        
+        /* Brighter teal for dark mode */
+        --primary: 0.65 0.18 175;
+        --primary-foreground: 0.15 0.02 175;
+        
+        --secondary: 0.28 0.02 160;
+        --secondary-foreground: 0.90 0.01 160;
+        
+        --muted: 0.30 0.02 160;
+        --muted-foreground: 0.65 0.02 160;
+        
+        --accent: 0.35 0.04 180;
+        --accent-foreground: 0.90 0.02 180;
+        
+        --destructive: 0.60 0.24 25;
+        --destructive-foreground: 0.95 0.01 25;
+        
+        --border: 0.30 0.02 160;
+        --input: 0.30 0.02 160;
+        --ring: 0.60 0.16 180;
+        
+        --chart-1: 0.65 0.20 170;
+        --chart-2: 0.70 0.18 150;
+        --chart-3: 0.60 0.16 190;
+        --chart-4: 0.75 0.14 140;
+        --chart-5: 0.55 0.22 200;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+/* Custom scrollbar styling */
+@layer utilities {
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-track {
+        @apply bg-transparent;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        @apply bg-muted-foreground/20 rounded-full;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        @apply bg-muted-foreground/30;
+    }
+}

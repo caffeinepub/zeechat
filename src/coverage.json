@@ -1,0 +1,268 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-23T21:32:20.949Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 7,
+    "implemented": 7,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement user authentication system allowing users to sign up and log in using Internet Identity",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/src/components/AuthGuard.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AuthGuard.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Create user profile system where each user has a display name, profile picture, and status message",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useUserProfile.ts",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/ProfileEditModal.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useUserProfile.ts",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/ProfileEditModal.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Build one-to-one chat messaging system allowing users to send and receive text messages in real-time",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useMessages.ts",
+          "frontend/src/components/ConversationView.tsx",
+          "frontend/src/components/MessageBubble.tsx",
+          "frontend/src/components/ChatList.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useMessages.ts",
+          "frontend/src/components/ConversationView.tsx",
+          "frontend/src/components/MessageBubble.tsx",
+          "frontend/src/components/ChatList.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement media sharing functionality allowing users to send images, videos, and audio messages in chats",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/MediaUploadButton.tsx",
+          "frontend/src/components/AudioRecorder.tsx",
+          "frontend/src/components/MediaMessage.tsx",
+          "frontend/src/components/ConversationView.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/MediaUploadButton.tsx",
+          "frontend/src/components/AudioRecorder.tsx",
+          "frontend/src/components/MediaMessage.tsx",
+          "frontend/src/components/ConversationView.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Create stories feature where users can post temporary content (images or videos) visible to their contacts for 24 hours",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useStories.ts",
+          "frontend/src/components/StoriesView.tsx",
+          "frontend/src/components/StoryViewer.tsx",
+          "frontend/src/components/StoryCreateModal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useStories.ts",
+          "frontend/src/components/StoriesView.tsx",
+          "frontend/src/components/StoryViewer.tsx",
+          "frontend/src/components/StoryCreateModal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build contact list system where users can discover, add, and manage their contacts",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useContacts.ts",
+          "frontend/src/components/ContactsView.tsx",
+          "frontend/src/components/AddContactModal.tsx",
+          "frontend/src/components/ContactsView.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useContacts.ts",
+          "frontend/src/components/ContactsView.tsx",
+          "frontend/src/components/AddContactModal.tsx",
+          "frontend/src/components/ContactsView.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Design a modern messaging interface with a chat list view, conversation view, and navigation between main features (chats, stories, contacts)",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/ChatsPage.tsx",
+          "frontend/src/pages/StoriesPage.tsx",
+          "frontend/src/pages/ContactsPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/ChatsPage.tsx",
+          "frontend/src/pages/StoriesPage.tsx",
+          "frontend/src/pages/ContactsPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/chat-icon.dim_64x64.png",
+    "frontend/public/assets/generated/contacts-icon.dim_64x64.png",
+    "frontend/public/assets/generated/default-avatar.dim_200x200.png",
+    "frontend/public/assets/generated/stories-icon.dim_64x64.png",
+    "frontend/public/assets/generated/zeechat-logo.dim_256x256.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AddContactModal.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/AudioRecorder.tsx",
+    "frontend/src/components/AuthGuard.tsx",
+    "frontend/src/components/ChatList.tsx",
+    "frontend/src/components/ContactsView.tsx",
+    "frontend/src/components/ConversationView.tsx",
+    "frontend/src/components/MediaMessage.tsx",
+    "frontend/src/components/MediaUploadButton.tsx",
+    "frontend/src/components/MessageBubble.tsx",
+    "frontend/src/components/ProfileEditModal.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/StoriesView.tsx",
+    "frontend/src/components/StoryCreateModal.tsx",
+    "frontend/src/components/StoryViewer.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useContacts.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useMessages.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useStories.ts",
+    "frontend/src/hooks/useUserProfile.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/ChatsPage.tsx",
+    "frontend/src/pages/ContactsPage.tsx",
+    "frontend/src/pages/StoriesPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
